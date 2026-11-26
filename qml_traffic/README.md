@@ -64,12 +64,18 @@ and `q̂` is the finite-sample conformal quantile from a held-out calibration
 split. The gate is `p = P(align(K_Q, y_perm) ≥ align(K_Q, y))`; the QPU is
 deployed only when `p ≤ 0.05`.
 
-**Why this is novel relative to the surveyed literature:** QML traffic
-papers in the survey (QNN/QSVM/QGNN forecasting) report point-prediction
-accuracy on small benchmarks; none provide distribution-free coverage, a
-formal abstention rule for uninformative telemetry, or energy accounting of
-the quantum subroutine. This problem couples quantum feature maps to
-conformal risk control and sustainability-aware resource gating.
+**Positioning (corrected after a prior-art check):** relative to the reference
+list of the accompanying survey, this combination is not covered: the listed
+QML traffic papers report point-prediction accuracy. However, **outside that
+list** there is prior art that must be cited: quantum conformal prediction
+(Park & Simeone, *IEEE TQE* 2023; adaptive QCP, 2025/2026), quantum-enhanced
+traffic forecasting with conformal calibration (*IEEE Access* 2026), and
+data-re-uploading QNNs for traffic forecasting (arXiv:2501.12776). We therefore
+**do not claim a new algorithm or the first QML+conformal traffic paper**.
+Our contribution is an *application and audit study*: a permutation-gated
+QML pipeline with marginal conformal fallback, explicit zero-QPU-deployment
+energy accounting, and an honest negative result on a public tabular traffic
+benchmark.
 
 ---
 

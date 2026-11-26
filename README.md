@@ -107,6 +107,29 @@ Suggested sentence:
 > **null benchmark** for testing whether a QML pipeline can avoid making
 > false discoveries.
 
+### 2.1 Prior-art check — read before claiming novelty
+
+A targeted literature check found that several individual components are
+**not novel**:
+
+| Prior work | What it already does |
+|---|---|
+| Park & Simeone, *IEEE Trans. Quantum Engineering* (2023), arXiv:2304.03398 | **Quantum conformal prediction (QCP)**: finite-sample coverage for QML models, with shot/noise-aware scores, tested on simulators and hardware. |
+| Adaptive QCP (arXiv:2511.18225, 2025/2026) | Conformal coverage under non-stationary quantum hardware noise via adaptive recalibration. |
+| *IEEE Access* (2026), "Four-Phase Spatio-Temporal and Quantum-Enhanced Framework for Traffic Speed Forecasting With Calibrated Uncertainty" | **Quantum + conformal + traffic** on METR-LA, with 92.8% interval coverage. |
+| arXiv:2501.12776 (2025) | **Data re-uploading QNNs for traffic forecasting** (Athens dataset). |
+| Qmes (arXiv:2609.04652, 2026) / fail-closed audit (arXiv:2609.02781, 2026) | Filtering "no-signal" datasets and permutation-controlled, fail-closed QML audits with explicit "no quantum advantage" conclusions. |
+
+**Consequence for the paper:** do **not** write "first", "novel algorithm", or
+"none of the prior QML traffic work provides conformal coverage". The honest
+positioning is:
+
+> We present an *application and audit study* that combines a permutation
+> signal gate, split-conformal fallback, and explicit quantum-energy
+> accounting on a public tabular traffic benchmark, and report a negative
+> result. The individual ingredients exist; the specific integrated protocol
+> and the null-dataset audit are our contribution.
+
 ---
 
 ## 3. Problem statement and equations to typeset
@@ -354,7 +377,8 @@ Abstract draft (polish, do not copy verbatim):
 ## 8. Citation map (survey reference numbers → BibTeX keys)
 
 Create `references.bib` with these keys. The bracketed numbers are the
-survey's reference numbers, useful for cross-checking related-work text.
+survey's reference numbers; the final block contains **essential prior art
+not in the survey** and must be cited to avoid overclaiming novelty.
 
 | Survey ref | Work | Suggested BibTeX key |
 |---|---|---|
@@ -368,6 +392,12 @@ survey's reference numbers, useful for cross-checking related-work text.
 | [56] | Bowles et al., benchmarking QML | `bowles2024benchmark` |
 | [58] | Osaba et al., QOPTLib | `osaba2024qoptlib` |
 | [62] | USDOT quantum transportation workshop | `usdot2024workshop` |
+| — | Park & Simeone, Quantum Conformal Prediction, *IEEE TQE* (2023) | `park2023qcp` |
+| — | Adaptive Quantum Conformal Prediction (2025/2026) | `adaptiveqcp2026` |
+| — | Four-phase quantum-enhanced traffic forecasting with conformal calibration, *IEEE Access* (2026) | `ieeeaccess2026trafficqcp` |
+| — | Data re-uploading QML for traffic forecasting, arXiv:2501.12776 | `reuploading2025traffic` |
+| — | Qmes / no-signal dataset filtering (2026) | `qmes2026` |
+| — | Fail-closed quantum classifier audit with permutation controls (2026) | `failclosed2026` |
 
 Use `\usepackage{amsmath,booktabs,graphicx,hyperref}` and a standard
 `\bibliographystyle{plain}` or `IEEEtran` if available.
