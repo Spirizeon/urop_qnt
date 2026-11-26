@@ -42,12 +42,16 @@ qml_traffic/
 ├── run.sh                    # one-command reproduction
 ├── data/traffic_dataset.csv  # exact Kaggle CSV used
 ├── src/solution.py           # full experiment; hyperparameter source of truth
-└── results/
-    ├── metrics.json          # MACHINE-READABLE SOURCE OF TRUTH for all numbers
-    ├── RESULTS.md            # human-readable generated results
-    ├── signal_gate.png
-    ├── conformal_summary.png
-    └── positive_control_width.png
+├── results/
+│   ├── metrics.json          # MACHINE-READABLE SOURCE OF TRUTH for all numbers
+│   ├── RESULTS.md            # human-readable generated results
+│   ├── signal_gate.png
+│   ├── conformal_summary.png
+│   ├── positive_control_width.png
+│   └── demo_artifacts.npz    # scaler / fitted head / thresholds for the UI
+└── demo/
+    ├── app.py                # live Streamlit UI (sliders + visuals)
+    └── run_demo.sh           # launch at http://localhost:8501
 ```
 
 Recommended paper location:

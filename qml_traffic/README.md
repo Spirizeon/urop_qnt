@@ -158,6 +158,21 @@ handling in the script is only required on this Nix host (NumPy needs
 
 Requirements are in `requirements.txt`; dataset copy is in `data/`.
 
+### Live visual demo
+
+```bash
+cd qml_traffic
+./demo/run_demo.sh          # opens http://localhost:8501
+```
+
+The Streamlit UI lets you move sliders for `vehicle_count`, `average_speed`,
+`lane_occupancy`, `flow_rate`, and `time_of_day`. Each change runs one
+6-qubit circuit on the simulator and shows the quantum readout, conformal
+intervals, tail alert, signal-gate histogram, result tables, and dataset
+audit. It loads the precomputed `results/demo_artifacts.npz` exported by
+`run.sh`, so startup is instant. Dependencies for the UI are in
+`requirements-demo.txt`.
+
 ---
 
 ## 6. Connection to the survey report

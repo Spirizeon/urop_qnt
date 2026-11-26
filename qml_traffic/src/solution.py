@@ -62,7 +62,7 @@ def make_encoder(df: pd.DataFrame, train_idx: np.ndarray):
         classical_in = np.hstack([num, onehot])
         return quantum_in, classical_in
 
-    return encode
+    return encode, scaler
 
 
 # --------------------------------------------------------------------------- #
@@ -320,7 +320,7 @@ def run(args):
     trainval, test = train_test_split(idx, test_size=0.25, random_state=SEED)
     train, cal = train_test_split(trainval, test_size=1.0 / 3.0, random_state=SEED)
 
-    encode = make_encoder(df, train)
+    encode, scaler = make_encoder(df, train)
     q_train, c_train = encode(train)
     q_cal, c_cal = encode(cal)
     q_test, c_test = encode(test)
@@ -441,6 +441,35 @@ def run(args):
             "deployment_circuits": 0 if not gate_on else len(f_test),
         },
     }
+
+    # Export a compact artifact bundle for the live Streamlit demo: scaler,
+    # fitted quantum-head coefficients, conformal thresholds, and gate values.
+    design = np.hstack([f_train, np.ones((len(f_train), 1))])
+    q_model = Ridge(alpha=1e-3, fit_intercept=False).fit(design, y[train])
+    readout_names = (
+        [f"<Z{i}>" for i in range(f_train.shape[1] // 2)]
+        + [
+            f"<Z{i}Z{(i + 1) % (f_train.shape[1] // 2)}>"
+            for i in range(f_train.shape[1] // 2)
+        ]
+    )
+    np.savez_compressed(
+        out / "demo_artifacts.npz",
+        scaler_mean=scaler.mean_,
+        scaler_scale=scaler.scale_,
+        ridge_coef=q_model.coef_,
+        tau=tau,
+        conformal_half=real_models["quantum_kernel"]["conformal_half_width"],
+        marginal_lo=float(np.quantile(y[cal], args.alpha / 2.0)),
+        marginal_hi=float(np.quantile(y[cal], 1.0 - args.alpha / 2.0)),
+        gate_alignment=obs,
+        gate_p=p_value,
+        gate_null=null,
+        feature_names=np.array(readout_names),
+        example_num=df[NUMERIC].iloc[:5].to_numpy(float),
+        example_time=df["time_of_day"].map(TIME_CODE).iloc[:5].to_numpy(int),
+        alpha=args.alpha,
+    )
 
     (out / "metrics.json").write_text(json.dumps(results, indent=2), encoding="utf-8")
     make_plots(out, results)
